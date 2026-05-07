@@ -44,6 +44,19 @@ const projects = [
     image: "/projects/nestjs-shop.png",
     source_code_link: "https://github.com/rasha18-dev",
   },
+  {
+    name: "Autoglide",
+    description:
+      "A premium, cinematic automotive landing page featuring high-end GSAP-driven scroll animations, interactive lighting effects, and a sophisticated 'Boutique' studio aesthetic.",
+    tags: [
+      { name: "react", color: "text-blue-500" },
+      { name: "gsap", color: "text-green-500" },
+      { name: "animations", color: "text-pink-500" },
+    ],
+    image: "/projects/autoglide.png",
+    source_code_link: "https://github.com/rasha18-dev",
+    live_link: "https://autoglide.vercel.app/blog",
+  },
 ];
 
 const ProjectCard = ({ index, name, description, tags, image, source_code_link, live_link }) => {
