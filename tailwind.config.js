@@ -7,20 +7,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        background: "#080808",
+        surface: "#111111",
+        "surface-elevated": "#161618",
+        "text-primary": "#FFFFFF",
+        "text-secondary": "#A1A1AA",
+        accent: "#397BFF",
       },
-      boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Plus Jakarta Sans", "Inter", "system-ui", "sans-serif"],
       },
       screens: {
         xs: "450px",
       },
+      boxShadow: {
+        glow: "0 0 40px -10px rgba(57, 123, 255, 0.25)",
+        card: "0 20px 50px -15px rgba(0, 0, 0, 0.7)",
+      },
     },
   },
   plugins: [],
-}
+};

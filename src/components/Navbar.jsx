@@ -1,103 +1,183 @@
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { navLinks } from "../constants";
-import { FiMenu } from "react-icons/fi";
-import { MdClose } from "react-icons/md";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { FiMenu, FiX, FiArrowUpRight } from "react-icons/fi";
+import { navLinks, profile } from "../data/portfolioData";
 
 const Navbar = () => {
-  const [active, setActive] = useState("");
-  const [toggle, setToggle] = useState(false);
+  const [activeId, setActiveId] = useState("home");
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollTop = window.scrollY;
-      if (scrollTop > 100) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+      setScrolled(window.scrollY > 24);
+
+      const scrollPos = window.scrollY + 140;
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const section = document.getElementById(navLinks[i].id);
+        if (section && section.offsetTop <= scrollPos) {
+          setActiveId(navLinks[i].id);
+          break;
+        }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  return (
-    <nav
-      className={`w-full flex items-center py-5 fixed top-0 z-20 ${
-        scrolled ? "bg-primary shadow-card" : "bg-transparent"
-      } px-6 sm:px-16`}
-    >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setActive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          {/* <p className="text-white text-[18px] font-bold cursor-pointer flex">
-            Rasha Basim V &nbsp;
-            <span className="sm:block hidden"> | Full Stack Developer</span>
-          </p> */}
-        </Link>
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
-        <ul className="list-none hidden sm:flex flex-row gap-10">
-          {navLinks.map((nav) => (
-            <li
-              key={nav.id}
-              className={`${
-                active === nav.title ? "text-white" : "text-secondary"
-              } hover:text-white text-[18px] font-medium cursor-pointer transition-colors`}
-              onClick={() => setActive(nav.title)}
-            >
-              <a href={`#${nav.id}`}>{nav.title}</a>
-            </li>
-          ))}
+  const handleNavClick = (id) => {
+    setActiveId(id);
+    setMobileOpen(false);
+  };
+
+  return (
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-white/[0.08] bg-[#080808]/85 backdrop-blur-xl"
+          : "bg-transparent"
+      }`}
+    >
+      {/* Top scroll progress bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-[#397BFF] via-[#6ca0ff] to-[#397BFF]"
+      />
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 sm:px-10 lg:px-16"
+      >
+        {/* Left: Brand / Name */}
+        <a
+          href="#home"
+          onClick={() => handleNavClick("home")}
+          className="group flex items-center gap-3 focus:outline-none"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#111111] font-display text-sm font-bold tracking-tight text-white transition-colors group-hover:border-[#397BFF]/60">
+            {profile.brandMark}
+          </span>
+          <span className="font-display text-base font-semibold tracking-tight text-white">
+            {profile.name}
+          </span>
+        </a>
+
+        {/* Center/Right: Desktop Navigation */}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const isActive = activeId === link.id;
+            return (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  onClick={() => handleNavClick(link.id)}
+                  className={`relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                    isActive
+                      ? "text-white"
+                      : "text-[#A1A1AA] hover:text-white"
+                  }`}
+                >
+                  {link.title}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-dot"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full bg-[#397BFF]"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <div className="sm:hidden flex flex-1 justify-end items-center text-white">
-          {toggle ? (
-            <MdClose
-              size={28}
-              className="cursor-pointer"
-              onClick={() => setToggle(!toggle)}
-            />
-          ) : (
-            <FiMenu
-              size={28}
-              className="cursor-pointer"
-              onClick={() => setToggle(!toggle)}
-            />
-          )}
-
-          <div
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl glassmorphism`}
+        {/* Right: CTA + Mobile Toggle */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            onClick={() => handleNavClick("contact")}
+            className="hidden items-center gap-1.5 rounded-full bg-[#397BFF] px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-all hover:bg-[#2968eb] active:scale-[0.98] sm:inline-flex"
           >
-            <ul className="list-none flex justify-end items-start flex-1 flex-col gap-4">
-              {navLinks.map((nav) => (
-                <li
-                  key={nav.id}
-                  className={`font-poppins font-medium cursor-pointer text-[16px] ${
-                    active === nav.title ? "text-white" : "text-secondary"
-                  }`}
-                  onClick={() => {
-                    setToggle(!toggle);
-                    setActive(nav.title);
-                  }}
-                >
-                  <a href={`#${nav.id}`}>{nav.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+            <span>Let&apos;s Talk</span>
+            <FiArrowUpRight className="text-base" />
+          </a>
+
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#111111] text-white transition-colors hover:border-white/25 lg:hidden"
+          >
+            {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+          </button>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="border-b border-white/10 bg-[#080808]/95 px-6 pb-8 pt-4 backdrop-blur-2xl lg:hidden"
+          >
+            <ul className="flex flex-col gap-1">
+              {navLinks.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <li key={link.id}>
+                    <a
+                      href={`#${link.id}`}
+                      onClick={() => handleNavClick(link.id)}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        isActive
+                          ? "bg-[#111111] text-white"
+                          : "text-[#A1A1AA] hover:bg-[#111111]/60 hover:text-white"
+                      }`}
+                    >
+                      <span>{link.title}</span>
+                      {isActive && (
+                        <span className="h-2 w-2 rounded-full bg-[#397BFF]" />
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <a
+              href="#contact"
+              onClick={() => handleNavClick("contact")}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#397BFF] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#2968eb]"
+            >
+              <span>Let&apos;s Talk</span>
+              <FiArrowUpRight className="text-base" />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 };
 

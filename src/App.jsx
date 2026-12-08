@@ -1,32 +1,29 @@
-import { BrowserRouter } from "react-router-dom";
-
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
-import Skills from "./sections/Skills";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
+import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <div className="relative z-0 bg-primary w-full overflow-hidden">
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-          <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full bg-[#080808] text-white">
+        <Navbar />
+        <main>
           <Hero />
-        </div>
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <div className="relative z-0">
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
           <Contact />
-        </div>
+        </main>
         <Footer />
       </div>
-    </BrowserRouter>
+    </MotionConfig>
   );
 };
 
