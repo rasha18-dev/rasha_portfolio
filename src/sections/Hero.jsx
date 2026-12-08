@@ -17,6 +17,46 @@ const rotatingRoles = [
   "Node.js & API Architect",
 ];
 
+const HeroActions = ({ className = "" }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 16 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6, delay: 0.58, ease: easeCinematic }}
+    className={`flex flex-wrap items-center gap-4 ${className}`}
+  >
+    <motion.a
+      href="#projects"
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.97 }}
+      className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#397BFF] px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-[#2968eb]"
+    >
+      {/* Subtle live light sweep */}
+      <motion.span
+        aria-hidden="true"
+        animate={{ x: ["-120%", "220%"] }}
+        transition={{
+          duration: 3.5,
+          repeat: Infinity,
+          repeatDelay: 2,
+          ease: "easeInOut",
+        }}
+        className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent"
+      />
+      <span className="relative z-10">View My Work</span>
+      <FiArrowRight className="relative z-10 transition-transform group-hover:translate-x-0.5" />
+    </motion.a>
+
+    <motion.a
+      href="#contact"
+      whileHover={{ scale: 1.03 }}
+      whileTap={{ scale: 0.97 }}
+      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111111] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-[#161618]"
+    >
+      <span>Let&apos;s Connect</span>
+    </motion.a>
+  </motion.div>
+);
+
 const Hero = () => {
   const [roleIndex, setRoleIndex] = useState(0);
 
@@ -180,44 +220,8 @@ const Hero = () => {
             {profile.heroSubheading}
           </motion.p>
 
-          {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.58, ease: easeCinematic }}
-            className="mt-10 flex flex-wrap items-center gap-4"
-          >
-            <motion.a
-              href="#projects"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#397BFF] px-7 py-3.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-[#2968eb]"
-            >
-              {/* Subtle live light sweep */}
-              <motion.span
-                aria-hidden="true"
-                animate={{ x: ["-120%", "220%"] }}
-                transition={{
-                  duration: 3.5,
-                  repeat: Infinity,
-                  repeatDelay: 2,
-                  ease: "easeInOut",
-                }}
-                className="pointer-events-none absolute inset-y-0 w-1/3 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent"
-              />
-              <span className="relative z-10">View My Work</span>
-              <FiArrowRight className="relative z-10 transition-transform group-hover:translate-x-0.5" />
-            </motion.a>
-
-            <motion.a
-              href="#contact"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#111111] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/30 hover:bg-[#161618]"
-            >
-              <span>Let&apos;s Connect</span>
-            </motion.a>
-          </motion.div>
+          {/* Desktop Action Buttons */}
+          <HeroActions className="mt-10 hidden lg:flex" />
         </div>
 
         {/* Right: Circular Halo-Lit Portrait with Live Orbital Motion */}
@@ -316,6 +320,9 @@ const Hero = () => {
             </motion.div>
           </motion.div>
         </motion.div>
+
+        {/* Mobile Action Buttons (shown after image on mobile) */}
+        <HeroActions className="justify-center lg:hidden" />
       </div>
 
       {/* Minimal Scroll Indicator */}
