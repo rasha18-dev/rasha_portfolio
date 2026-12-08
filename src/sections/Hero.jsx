@@ -84,7 +84,7 @@ const Hero = () => {
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative flex min-h-screen w-full items-center overflow-hidden bg-[#080808] pt-24 pb-16"
+      className="relative flex w-full items-center overflow-hidden bg-[#080808] pt-24 pb-10 sm:pt-28 sm:pb-16 lg:min-h-screen"
     >
       {/* Subtle architectural grid & interactive cursor glow */}
       <div className="bg-grid-subtle pointer-events-none absolute inset-0 opacity-60" />
@@ -151,7 +151,7 @@ const Hero = () => {
         />
       ))}
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-16">
         {/* Left: Editorial Copy & CTAs */}
         <div className="lg:col-span-7">
           {/* Availability Indicator + Live Cycling Role */}

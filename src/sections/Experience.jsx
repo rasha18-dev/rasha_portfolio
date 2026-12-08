@@ -24,7 +24,7 @@ const Experience = () => {
 
   return (
     <SectionWrapper id="experience">
-      <div className="border-t border-white/[0.06] pt-16">
+      <div className="border-t border-white/[0.06] pt-8 sm:pt-12 md:pt-16">
         <div className="max-w-3xl">
           <motion.span
             variants={fadeUpVariant(0)}
@@ -50,7 +50,7 @@ const Experience = () => {
         </div>
 
         {/* Scroll-Drawn Timeline Layout */}
-        <div ref={timelineRef} className="relative mt-14 space-y-8 pl-6 sm:pl-10">
+        <div ref={timelineRef} className="relative mt-8 space-y-6 pl-6 sm:mt-14 sm:space-y-8 sm:pl-10">
           {/* Background static rail */}
           <div
             aria-hidden="true"

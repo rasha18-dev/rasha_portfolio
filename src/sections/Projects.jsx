@@ -350,7 +350,7 @@ const Projects = () => {
 
   return (
     <SectionWrapper id="projects">
-      <div className="border-t border-white/[0.06] pt-16">
+      <div className="border-t border-white/[0.06] pt-8 sm:pt-12 md:pt-16">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <motion.span
@@ -410,7 +410,7 @@ const Projects = () => {
 
         <motion.div
           layout
-          className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2"
+          className="mt-8 grid grid-cols-1 gap-6 sm:mt-12 sm:gap-7 md:grid-cols-2"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (

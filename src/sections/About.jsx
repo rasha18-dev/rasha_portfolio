@@ -14,7 +14,7 @@ const highlightIcons = [FiCode, FiCpu];
 const About = () => {
   return (
     <SectionWrapper id="about">
-      <div className="border-t border-white/[0.06] pt-16">
+      <div className="border-t border-white/[0.06] pt-8 sm:pt-12 md:pt-16">
         <div className="max-w-3xl">
           <motion.span
             variants={fadeUpVariant(0)}
@@ -32,7 +32,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-8 grid grid-cols-1 gap-8 sm:mt-12 lg:grid-cols-12 lg:gap-12">
           {/* Left: Personal Introduction & Philosophy */}
           <motion.div
             variants={slideSideVariant("left", 0.12)}

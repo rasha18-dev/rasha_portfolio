@@ -60,7 +60,7 @@ const skillIconMap = {
 const Skills = () => {
   return (
     <SectionWrapper id="skills">
-      <div className="border-t border-white/[0.06] pt-16">
+      <div className="border-t border-white/[0.06] pt-8 sm:pt-12 md:pt-16">
       <div className="max-w-3xl">
         <motion.span
           variants={fadeUpVariant(0)}
@@ -85,7 +85,7 @@ const Skills = () => {
         </motion.p>
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2">
         {skillCategories.map((group, groupIdx) => (
           <motion.div
             key={group.category}
