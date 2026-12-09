@@ -123,7 +123,7 @@ export const projects = [
     category: "Company Registration",
     filterGroup: "Client & Business",
     role: "Full-Stack Developer",
-    image: null,
+    image: "/projects/icrg.jpg",
     shortDescription:
       "Corporate legal advisory and company registration website offering LLP/company incorporation, GST registration, trademark protection, and statutory compliance services.",
     details:
